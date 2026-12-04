@@ -41,14 +41,29 @@ public class Week implements Iterable<String> {
     //         - next() returns the next day and advances, or throws
     //           java.util.NoSuchElementException if none remain.
     //       Replace the empty iterator below with an instance of your class.
-    return Collections.emptyIterator();
+    return new DayIterator();
   }
+
+    private class DayIterator implements Iterator<String> {
+      private int index = 0;
+
+      public boolean hasNext() {
+        return index < days.length;
+      }
+
+      public String next() {
+        if (!hasNext()) {
+          throw new NoSuchElementException();
+        }
+        return days[index++];
+      }
+    }
 
   /** Prints each day of the week, one per line. */
   public static void main(String[] args) {
     Week week = new Week();
     for (String day : week) {
       System.out.println(day);
-    }
-  }
-}
+//    }
+//  }
+//}
