@@ -45,6 +45,7 @@ public class Manager {
    * @return a description of the work that was done
    */
   public String manage() {
+
     return worker.work();
   }
 }
